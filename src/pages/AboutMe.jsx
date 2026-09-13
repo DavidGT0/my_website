@@ -30,7 +30,9 @@ function AboutMe() {
                 <ul>
                     <li>HTML & CSS</li>
                     <li>React & JavaScript</li>
+                    <li>React Native</li>
                     <li>Node.js</li>
+                    <li>Python</li>
                     <li>C & C# & C++</li>
                     <li>SQL</li>
                     <li>Arduino & IoT</li>

@@ -13,7 +13,7 @@ const translations = {
         // Home
         hello: "Hello, I'm ",
         name: "David Gazit",
-        homeSubtitle: "Practical Software Engineering Student | Full Stack Developer",
+        homeSubtitle: "Practical Software Engineering Student | Full Stack & Mobile Developer",
         homeDesc1: "I build web applications, interactive projects, and hardware-integrated solutions.",
         homeDesc2: "Discover my projects and technical skills.",
         btnProjects: "My Projects",
@@ -22,10 +22,10 @@ const translations = {
         // About Me
         about1: "About ",
         about2: "Me",
-        aboutSubtitle: "Practical Software Engineering Student",
-        bio1: "I am a second-year Practical Software Engineering student with a strong passion for writing code and building meaningful projects. I enjoy turning ideas into working software and continuously improving my technical skills through hands-on development.",
-        bio2: "Throughout my studies, I have developed several substantial projects that I am very proud of. These projects allowed me to gain practical experience in full stack development, hardware programming, and problem-solving beyond theoretical learning.",
-        bio3: "Alongside my studies, I have a background in sales, which helped me develop strong communication skills, responsibility, and a results-oriented mindset. Today, I am actively pursuing a career transition into the software industry.",
+        aboutSubtitle: "Practical Software Engineering Student | Full Stack & Mobile Developer",
+        bio1: "I am a Practical Software Engineering student (Honors Track) with a strong passion for writing code and building meaningful projects. I specialize in Full Stack Web Development and Embedded Systems (IoT), with experience developing end-to-end solutions from hardware integration to cloud deployment.",
+        bio2: "Throughout my studies, I have developed several substantial projects including a Full-Stack IoT Climate Monitoring System, a mobile shopping list application published on Google Play Store, and interactive hardware-integrated solutions. These projects allowed me to gain practical experience in modern frontend architectures (React, React Native), backend development (Node.js, Python), database design (MongoDB Atlas, SQL, Supabase), and web security best practices.",
+        bio3: "I combine technical skills with a background in sales and customer support, which helped me develop strong communication abilities, responsibility, and a results-oriented mindset. I ae currently in the last semester of my second year (2 remaining), I am actively seeking opportunities to transition into a software development role where I can apply my hands-on experience and continue growing as a developer.",
         skills1: "My ",
         skills2: "Skills",
 
@@ -39,6 +39,7 @@ const translations = {
         projectsTitle: "My Projects",
         viewGithub: "View on GitHub",
         liveDemo: "Live Demo",
+        viewScreenshots: "View Screenshots",
 
         proj1_title: "Full-Stack IoT Climate Monitoring System",
         proj1_desc: "An end-to-end IoT project that bridges physical hardware and cloud software. The system features an ESP32 microcontroller that collects live temperature and humidity data and securely transmits it to a custom cloud backend built with Node.js and Express.\n" +
@@ -67,6 +68,9 @@ const translations = {
         
         proj8_title: "Portfolio Website",
         proj8_desc: "A personal portfolio website built with React and React Router.",
+
+        proj9_title: "ShopLi - Full-Stack Mobile Application",
+        proj9_desc: "A full-stack Android shopping list application built with React Native. The app manages the complete lifecycle from UI/UX design to Google Play Store publication. Features include responsive design, dynamic list rendering, and integration with Supabase for real-time database management and secure data storage.",
     },
     he: {
         // Nav
@@ -80,7 +84,7 @@ const translations = {
         // Home
         hello: "שלום, אני ",
         name: "דוד גזית",
-        homeSubtitle: "סטודנט להנדסת תוכנה (מה\"ט) | מפתח Full Stack",
+        homeSubtitle: "סטודנט להנדסת תוכנה (מה\"ט) | מפתח Full Stack ומובייל",
         homeDesc1: "אני מפתח אפליקציות ווב, פרויקטים אינטראקטיביים ופתרונות משולבי חומרה (IoT).",
         homeDesc2: "מוזמנים לגלות את הפרויקטים והכישורים הטכניים שלי.",
         btnProjects: "הפרויקטים שלי",
@@ -89,10 +93,10 @@ const translations = {
         // About Me
         about1: "קצת ",
         about2: "עלי",
-        aboutSubtitle: "סטודנט להנדסת תוכנה (מה\"ט)",
-        bio1: "אני סטודנט שנה שנייה להנדסת תוכנה עם תשוקה עזה לכתיבת קוד ובניית פרויקטים משמעותיים. אני נהנה להפוך רעיונות לתוכנה עובדת ולשפר ללא הרף את הכישורים הטכניים שלי דרך פיתוח מעשי.",
-        bio2: "במהלך הלימודים פיתחתי מספר פרויקטים משמעותיים שאני גאה בהם מאוד. פרויקטים אלו אפשרו לי לצבור ניסיון מעשי בפיתוח Full Stack, תכנות חומרה (IoT) ופתרון בעיות, הרבה מעבר ללמידה התיאורטית.",
-        bio3: "לצד הלימודים, יש לי רקע במכירות שעזר לי לפתח כישורי תקשורת חזקים, אחריות וחשיבה מוכוונת תוצאות. כיום, אני פועל במרץ לקראת מעבר קריירה והשתלבות בתעשיית התוכנה.",
+        aboutSubtitle: "סטודנט להנדסת תוכנה (מה\"ט) | מפתח Full Stack ומובייל",
+        bio1: "אני סטודנט להנדסאי תוכנה (מסלול הצטיינות) עם תשוקה עזה לכתיבת קוד ובניית פרויקטים משמעותיים. אני מתמחה בפיתוח Full Stack ומערכות משובצות (IoT), עם ניסיון בפיתוח פתרונות מקצה לקצה מאינטגרציה עם חומרה ועד פריסה בענן.",
+        bio2: "במהלך הלימודים פיתחתי מספר פרויקטים משמעותיים, כולל מערכת ניטור אקלים Full-Stack IoT, אפליקציית מובייל לרשימת קניות שפורסמה ב-Google Play Store, ופתרונות אינטראקטיביים משולבי חומרה. פרויקטים אלו אפשרו לי לצבור ניסיון מעשי בארכיטקטורות Frontend מודרניות (React, React Native), פיתוח Backend (Node.js, Python), עיצוב מסדי נתונים (MongoDB Atlas, SQL, Supabase) ועקרונות אבטחת מידע.",
+        bio3: "אני משלב כישורים טכניים עם רקע במכירות ותמיכה טכנית, שעזרו לי לפתח יכולות תקשורת חזקות, אחריות וחשיבה מוכוונת תוצאות. אני כרגע בסמסטר האחרון של שנה ב' (2 סמסטרים נותרו), אני מחפש באופן פעיל הזדמנויות לעבור לתפקיד פיתוח תוכנה שבו אוכל ליישם את הניסיון המעשי שלי ולהמשיך לצמוח כמפתח.",
         skills1: "הכישורים ",
         skills2: "שלי",
 
@@ -106,6 +110,7 @@ const translations = {
         projectsTitle: "הפרויקטים שלי",
         viewGithub: "צפייה ב-GitHub",
         liveDemo: "הדגמה חיה",
+        viewScreenshots: "צפייה בצילומי מסך",
 
         proj1_title: "מערכת ניטור אקלים מבוססת IoT (Full-Stack IoT Project)",
         proj1_desc: "פרויקט קצה-לקצה המשלב עולמות של חומרה ותוכנה. המערכת כוללת מיקרו-בקר ESP32 האוסף נתוני טמפרטורה ולחות בזמן אמת ושולח אותם לשרת ענן מאובטח שפיתחתי ב-Node.js. המערכת כוללת מנגנוני אבטחה מחמירים למניעת פרצות (Injection, XSS, DoS) ומציגה את הנתונים בלוח בקרה (Dashboard) דינמי ב-React. פרויקט זה הפגין יכולת שליטה בטכנולוגיות ענן, מסדי נתונים ופיתוח Full-Stack מאובטח.",
@@ -130,6 +135,9 @@ const translations = {
         
         proj8_title: "אתר פורטפוליו",
         proj8_desc: "אתר פורטפוליו אישי שנבנה באמצעות React ו-React Router.",
+
+        proj9_title: "ShopLi - אפליקציית מובייל Full-Stack",
+        proj9_desc: "אפליקציית Android לניהול רשימת קניות שנבנתה ב-React Native. האפליקציה מנהלת את מחזור החיים המלא מעיצוב UI/UX ועד פרסום ב-Google Play Console. כוללת עיצוב רספונסיבי, רינדור דינמי ואינטגרציה עם Supabase למסד נתונים בזמן אמת ושמירת נתונים מאובטחת.",
     }
 };
 
