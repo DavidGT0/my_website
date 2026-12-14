@@ -111,6 +111,43 @@
     position: relative;
 }
 
+/* Screenshot strip at the top of a card (opens the gallery) */
+.card-media {
+    display: flex;
+    gap: 0.6rem;
+    height: 200px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.card-media-item {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid rgba(74, 158, 255, 0.3);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--dark-bg-secondary);
+    cursor: zoom-in;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card-media-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.card-media-item:hover,
+.card-media-item:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--electric-blue);
+    outline: none;
+}
+
 /* Top section: title + description — grows to fill available space */
 .card-top {
     flex: 1;
@@ -209,6 +246,11 @@
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(74, 158, 255, 0.4);
     border-color: var(--electric-blue);
+}
+
+button.live-demo-link {
+    font-size: 1rem;
+    cursor: pointer;
 }
 
 .live-demo-link {

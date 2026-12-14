@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../LanguageContext';
-import profilePic from '../pics/profilePic.png';
+import profilePic from '../pics/profilePic.webp';
 import './AboutMe.css';
 
 function AboutMe() {
