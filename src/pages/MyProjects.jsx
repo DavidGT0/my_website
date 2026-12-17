@@ -5,6 +5,7 @@ import './MyProjects.css';
 
 const shopliImages = [1, 2, 3, 4, 5, 6].map(n => `/projects/shopli-${n}.webp`);
 const mathImages = [1, 2, 3, 4, 5].map(n => `/projects/math-${n}.webp`);
+const climateImages = [1, 2, 3, 4, 5].map(n => `/projects/climate-${n}.webp`);
 
 function MyProjects() {
     const {t} = useLanguage();
@@ -37,9 +38,10 @@ function MyProjects() {
             id: 1,
             title: t('proj1_title'),
             description: t('proj1_desc'),
-            technologies: ["ESP32", "Node.js", "MongoDB", "React", "C++", "Vite", "Render", "Vercel"],
+            technologies: ["ESP32", "C++", "Node.js", "Express", "MongoDB", "React", "PWA", "GitHub Actions", "Render", "Vercel"],
             githubUrl: "https://github.com/DavidGT0/Temperature_sensor",
-            liveUrl: "https://temperature-sensor-kappa.vercel.app"
+            liveUrl: "https://temperature-sensor-kappa.vercel.app",
+            images: climateImages
         },
         {
             id: 7,

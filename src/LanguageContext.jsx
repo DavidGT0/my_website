@@ -46,11 +46,7 @@ const translations = {
         screenshotOf: "Screenshot of",
 
         proj1_title: "Full-Stack IoT Climate Monitoring System",
-        proj1_desc: "An end-to-end IoT project that bridges physical hardware and cloud software. The system features an ESP32 microcontroller that collects live temperature and humidity data and securely transmits it to a custom cloud backend built with Node.js and Express.\n" +
-            "\n" +
-            "To ensure production-grade reliability, the API incorporates strict security measures against vulnerabilities like NoSQL Injection, XSS, and DoS attacks. The data is stored in MongoDB Atlas and visualized through a dynamic, responsive React web dashboard.\n" +
-            "\n" +
-            "This project demonstrates practical expertise in cloud architecture, database management, web security, and embedded systems integration.",
+        proj1_desc: "An ESP32 with a temperature and humidity sensor sends readings over HTTPS to a Node.js server on Render, which stores them in MongoDB Atlas. A React dashboard, installable as an app, shows live data and charts and sends push alerts when a reading crosses a threshold. Secured with an API key, owner login and rate limiting, and deployed automatically after the tests pass.",
 
         proj2_title: "Pac Man Game",
         proj2_desc: "Interactive JavaScript-based game controlled by a wireless ESP32 remote.",
@@ -121,7 +117,7 @@ const translations = {
         screenshotOf: "צילום מסך של",
 
         proj1_title: "מערכת ניטור אקלים מבוססת IoT (Full-Stack IoT Project)",
-        proj1_desc: "פרויקט קצה-לקצה המשלב עולמות של חומרה ותוכנה. המערכת כוללת מיקרו-בקר ESP32 האוסף נתוני טמפרטורה ולחות בזמן אמת ושולח אותם לשרת ענן מאובטח שפיתחתי ב-Node.js. המערכת כוללת מנגנוני אבטחה מחמירים למניעת פרצות (Injection, XSS, DoS) ומציגה את הנתונים בלוח בקרה (Dashboard) דינמי ב-React. פרויקט זה הפגין יכולת שליטה בטכנולוגיות ענן, מסדי נתונים ופיתוח Full-Stack מאובטח.",
+        proj1_desc: "מיקרו-בקר ESP32 עם חיישן טמפרטורה ולחות שולח קריאות ב-HTTPS לשרת Node.js ב-Render, שמאחסן אותן ב-MongoDB Atlas. לוח בקרה ב-React, שאפשר להתקין כאפליקציה, מציג נתונים וגרפים בזמן אמת ושולח התראות כשקריאה חוצה סף. המערכת מאובטחת במפתח API, בהתחברות בעלים ובהגבלת קצב, ועולה לאוויר אוטומטית אחרי שהבדיקות עוברות.",
 
         proj2_title: "משחק פקמן",
         proj2_desc: "משחק אינטראקטיבי מבוסס JavaScript שנשלט על ידי שלט ESP32 אלחוטי.",
