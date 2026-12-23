@@ -1,26 +1,28 @@
 :root {
-  /* Dark Mode Colors */
-  --dark-bg: #0F1419;
-  --dark-bg-secondary: #1A1F2E;
-  --dark-bg-card: #252D3D;
-  --dark-bg-card-hover: #2D3548;
+  /* Workbench palette: a green cutting mat, paper cards, yellow tape */
+  --mat: #2F4A3E;
+  --mat-deep: #263D33;
+  --grid-major: rgba(244, 241, 232, 0.10);
+  --grid-minor: rgba(244, 241, 232, 0.04);
+  --line: rgba(244, 241, 232, 0.55);
 
-  /* Warm Tech Accents */
-  --terracotta: #FF6B5A;
-  --terracotta-light: #FF8A7A;
-  --electric-blue: #4A9EFF;
-  --tech-cyan: #5FFFD7;
-  --tech-purple: #B794F6;
-  --warm-orange: #FFB366;
+  --paper: #F4F1E8;
+  --paper-shade: #E4DFD0;
+  --ink: #1E2E27;
+  --ink-soft: #4C5852;
 
-  /* Text Colors */
-  --text-primary: #E8E9ED;
-  --text-secondary: #A0A4B8;
-  --text-muted: #72768C;
+  --on-mat: #F4F1E8;
+  --on-mat-soft: rgba(244, 241, 232, 0.78);
 
-  /* Neutrals */
-  --border-color: rgba(74, 158, 255, 0.2);
-  --shadow-color: rgba(0, 0, 0, 0.3);
+  --tape: rgba(242, 193, 78, 0.85);
+  --accent: #F2C14E;
+
+  /* Space Grotesk and JetBrains Mono have no Hebrew glyphs: the browser
+     falls back to Heebo for Hebrew text automatically. */
+  --font-main: 'Space Grotesk', 'Heebo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Heebo', ui-monospace, monospace;
+
+  --page-width: 1168px;
 }
 
 * {
@@ -31,47 +33,110 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 72px;
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: var(--dark-bg);
-  color: var(--text-primary);
-  line-height: 1.6;
+  font-family: var(--font-main);
+  color: var(--on-mat);
+  line-height: 1.55;
   overflow-x: hidden;
-  position: relative;
-}
-
-/* Tech Grid Background */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  background-color: var(--mat);
   background-image:
-          linear-gradient(rgba(74, 158, 255, 0.05) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(74, 158, 255, 0.05) 1px, transparent 1px);
-  background-size: 50px 50px;
-  pointer-events: none;
-  z-index: 0;
+          linear-gradient(var(--grid-major) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+          linear-gradient(var(--grid-minor) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
 }
 
-/* REMOVED: Animated Tech Accent (body::after) */
+[dir="rtl"] body {
+  line-height: 1.65;
+}
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Courier New', monospace;
+h1, h2, h3, h4 {
+  font-family: var(--font-main);
   font-weight: 700;
-  letter-spacing: -0.5px;
-  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
-/* Tech Glow Effect for Spans */
-span {
-  background: linear-gradient(135deg, var(--terracotta), var(--electric-blue));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Shared: page-width wrapper and section heading */
+.section {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0;
+}
+
+.section-heading .mono {
+  color: var(--on-mat-soft);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.3rem;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid var(--paper);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-solid {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn-solid:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-line {
+  background: transparent;
+  color: var(--on-mat);
+  font-weight: 500;
+}
+
+.btn-line:hover {
+  background: rgba(244, 241, 232, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

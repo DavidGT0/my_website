@@ -1,165 +1,77 @@
-
 .navbar {
     position: sticky;
     top: 0;
-    z-index: 1000;
-    background: rgba(15, 20, 25, 0.95);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    border-bottom: 2px solid transparent;
-    border-image: linear-gradient(90deg, var(--terracotta), var(--electric-blue), var(--tech-cyan)) 1;
-    transition: all 0.3s ease;
+    z-index: 100;
+    background: var(--mat-deep);
+    border-bottom: 1px solid var(--line);
 }
 
 .nav-container {
-    max-width: 1200px;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: 1rem 2rem;
+    padding: 0.9rem 1.5rem;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
 .nav-logo {
-    font-family: 'Courier New', monospace;
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--on-mat);
     text-decoration: none;
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: all 0.3s ease;
-}
-
-/* Terminal-style dots before logo */
-.nav-logo::before {
-    content: '●●●';
-    font-size: 0.5rem;
-    letter-spacing: 2px;
-    background: linear-gradient(90deg, var(--terracotta), var(--terracotta-light), var(--electric-blue));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.nav-logo:hover {
-    transform: translateY(-2px);
-    color: var(--electric-blue);
+    white-space: nowrap;
 }
 
 .nav-menu {
-    display: flex;
     list-style: none;
-    gap: 2rem;
-    margin: 0;
-    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
 }
 
-.nav-item {
-    position: relative;
-}
-
-.nav-links {
-    color: var(--text-secondary);
+.nav-link {
+    color: var(--on-mat-soft);
     text-decoration: none;
-    font-weight: 500;
-    font-size: 1rem;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    position: relative;
-    display: inline-block;
+    font-size: 0.95rem;
+    padding: 0.2rem 0;
+    border-bottom: 1.5px solid transparent;
 }
 
-/* Tech underline effect */
-.nav-links::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--terracotta), var(--electric-blue));
-    transition: all 0.3s ease;
-    transform: translateX(-50%);
+.nav-link:hover {
+    color: var(--on-mat);
 }
 
-.nav-links:hover::after {
-    width: 80%;
+.nav-link.active {
+    color: var(--on-mat);
+    border-bottom-color: var(--accent);
 }
 
-.nav-links:hover {
-    color: var(--electric-blue);
-    background: rgba(74, 158, 255, 0.1);
+.lang-toggle {
+    background: none;
+    color: var(--on-mat);
+    border: 1.5px solid var(--line);
+    padding: 0.3rem 0.75rem;
+    font-size: 0.9rem;
+    cursor: pointer;
 }
 
-.nav-links.active {
-    color: var(--electric-blue);
-    background: rgba(74, 158, 255, 0.15);
-    position: relative;
+.lang-toggle:hover {
+    border-color: var(--on-mat);
 }
 
-/* Animated pulse for active link */
-.nav-links.active::before {
-    content: '';
-    position: absolute;
-    left: -10px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 6px;
-    height: 6px;
-    background: var(--electric-blue);
-    border-radius: 50%;
-    animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
-    50% { opacity: 0.5; transform: translateY(-50%) scale(1.3); }
-}
-
-/* Mobile responsiveness */
-@media (max-width: 768px) {
+@media (max-width: 720px) {
     .nav-container {
         flex-direction: column;
-        gap: 0.5rem;
-        padding: 0.75rem 1rem;
+        gap: 0.6rem;
+        padding: 0.7rem 1rem;
     }
 
     .nav-menu {
-        gap: 0.4rem;
+        gap: 1rem;
         flex-wrap: wrap;
         justify-content: center;
     }
-
-    .nav-links {
-        font-size: 0.85rem;
-        padding: 0.4rem 0.6rem;
-        white-space: nowrap;
-    }
-
-    .lang-toggle-btn {
-        margin-inline-start: 0;
-        font-size: 0.85rem;
-        padding: 4px 10px;
-    }
-}
-
-.lang-toggle-btn {
-    background: transparent;
-    border: 1px solid currentColor; /* יוצר מסגרת עדינה בצבע של הטקסט */
-    color: inherit; /* יורש את הצבע של ה-navbar (לבן/שחור) */
-    padding: 6px 12px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 500;
-    margin-inline-start: 15px; /* מרווח יפה מהפריט האחרון בהתאם לכיוון הדף */
-    transition: all 0.3s ease;
-}
-
-.lang-toggle-btn:hover {
-    background: rgba(255, 255, 255, 0.15); /* אפקט עדין בריחוף */
 }

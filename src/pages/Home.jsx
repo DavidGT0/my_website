@@ -6,29 +6,25 @@ function Home() {
     const { t } = useLanguage();
 
     const scrollToSection = (sectionId) => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
     return (
-        <div className="home-container">
-            <section className="hero">
-                <h1>{t('hello')}<span>{t('name')}</span></h1>
-                <h2>{t('homeSubtitle')}</h2>
-                <p>{t('homeDesc1')}</p>
-                <p>{t('homeDesc2')}</p>
-                <div className="hero-buttons">
-                    <button onClick={() => scrollToSection('projects')} className="btn-primary">
-                        {t('btnProjects')}
-                    </button>
-                    <button onClick={() => scrollToSection('contact')} className="btn-outline">
-                        {t('btnContact')}
-                    </button>
-                </div>
-            </section>
-        </div>
+        <section className="hero section">
+            <p className="hero-tag mono">{t('name')} · {t('heroTag')}</p>
+            <h1>
+                {t('heroTitle1')}<br/><em>{t('heroTitleEm')}</em>{t('heroTitle2')}
+            </h1>
+            <p className="hero-line">{t('heroLine')}</p>
+            <div className="hero-buttons">
+                <button onClick={() => scrollToSection('projects')} className="btn btn-solid">
+                    {t('btnProjects')}
+                </button>
+                <button onClick={() => scrollToSection('contact')} className="btn btn-line">
+                    {t('btnContact')}
+                </button>
+            </div>
+        </section>
     );
 }
 

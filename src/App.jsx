@@ -4,6 +4,7 @@ import Home from "./pages/Home.jsx";
 import MyProjects from "./pages/MyProjects.jsx";
 import AboutMe from "./pages/AboutMe.jsx";
 import Contact from "./pages/Contact.jsx";
+import "./App.css";
 
 function App() {
     return (

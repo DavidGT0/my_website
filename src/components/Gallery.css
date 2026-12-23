@@ -2,8 +2,7 @@
     position: fixed;
     inset: 0;
     z-index: 2000;
-    background: rgba(8, 11, 15, 0.92);
-    backdrop-filter: blur(6px);
+    background: rgba(22, 35, 29, 0.95);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -30,8 +29,8 @@
     align-items: center;
     gap: 1rem;
     width: 100%;
-    color: var(--text-primary);
-    font-family: 'Courier New', monospace;
+    color: var(--on-mat);
+    font-family: var(--font-main);
 }
 
 .gallery-title {
@@ -40,15 +39,17 @@
 }
 
 .gallery-counter {
-    color: var(--text-secondary);
+    color: var(--on-mat-soft);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
 }
 
 .gallery-close,
 .gallery-nav {
-    background: var(--dark-bg-card);
-    color: var(--text-primary);
-    border: 2px solid rgba(74, 158, 255, 0.4);
-    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 0;
+    border-radius: 0;
     cursor: pointer;
     font-size: 1.2rem;
     line-height: 1;
@@ -64,9 +65,7 @@
 .gallery-nav:hover,
 .gallery-close:focus-visible,
 .gallery-nav:focus-visible {
-    border-color: var(--electric-blue);
-    box-shadow: 0 0 12px rgba(74, 158, 255, 0.5);
-    outline: none;
+    background: var(--accent);
 }
 
 .gallery-stage {
@@ -77,10 +76,11 @@
 
 .gallery-image {
     max-height: 72vh;
-    max-width: min(80vw, 520px);
+    max-width: min(80vw, 900px);
     object-fit: contain;
-    border-radius: 14px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    background: #fff;
+    padding: 6px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
     animation: gallery-fade 0.2s ease-out;
 }
 
@@ -91,10 +91,8 @@
     flex-shrink: 0;
 }
 
-/* Arrows point the reading direction */
-[dir="rtl"] .gallery-nav {
-    transform: scaleX(-1);
-}
+/* No RTL flip needed: ‹ and › are bidi-mirrored characters, so the browser
+   already draws them pointing the right way on the Hebrew page. */
 
 .gallery-thumbs {
     display: flex;
@@ -107,7 +105,7 @@
 .gallery-thumb {
     padding: 0;
     border: 2px solid transparent;
-    border-radius: 8px;
+    border-radius: 0;
     background: none;
     cursor: pointer;
     opacity: 0.55;
@@ -121,13 +119,12 @@
     height: 80px;
     object-fit: cover;
     object-position: top;
-    border-radius: 6px;
 }
 
 .gallery-thumb:hover,
 .gallery-thumb.active {
     opacity: 1;
-    border-color: var(--electric-blue);
+    border-color: var(--accent);
 }
 
 @media (max-width: 600px) {
@@ -139,11 +136,7 @@
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
-        background: rgba(37, 45, 61, 0.85);
-    }
-
-    [dir="rtl"] .gallery-nav {
-        transform: translateY(-50%) scaleX(-1);
+        background: rgba(244, 241, 232, 0.9);
     }
 
     .gallery-prev { left: 0.25rem; }

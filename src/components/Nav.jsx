@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useLanguage } from '../LanguageContext'; // ודא שהנתיב לקובץ ה-Context נכון
+import { useLanguage } from '../LanguageContext';
 import './Nav.css';
+
+const sections = ['home', 'projects', 'about', 'contact'];
+const labels = { home: 'navHome', projects: 'navProjects', about: 'navAbout', contact: 'navContact' };
 
 function Nav() {
     const [activeSection, setActiveSection] = useState('home');
@@ -8,7 +11,6 @@ function Nav() {
 
     useEffect(() => {
         const handleScroll = () => {
-            const sections = ['home', 'projects', 'about', 'contact'];
             const scrollPosition = window.scrollY + 100;
 
             for (const section of sections) {
@@ -30,57 +32,30 @@ function Nav() {
     }, []);
 
     const scrollToSection = (sectionId) => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
     return (
         <nav className="navbar">
             <div className="nav-container">
                 <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home'); }} className="nav-logo">
-                    {t('logo')}
+                    {t('name')}
                 </a>
                 <ul className="nav-menu">
-                    <li className="nav-item">
-                        <a
-                            href="#home"
-                            onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}
-                            className={activeSection === 'home' ? "nav-links active" : "nav-links"}
-                        >
-                            {t('navHome')}
-                        </a>
-                    </li>
-                    <li className="nav-item">
-                        <a
-                            href="#projects"
-                            onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }}
-                            className={activeSection === 'projects' ? "nav-links active" : "nav-links"}
-                        >
-                            {t('navProjects')}
-                        </a>
-                    </li>
-                    <li className="nav-item">
-                        <a
-                            href="#about"
-                            onClick={(e) => { e.preventDefault(); scrollToSection('about'); }}
-                            className={activeSection === 'about' ? "nav-links active" : "nav-links"}
-                        >
-                            {t('navAbout')}
-                        </a>
-                    </li>
-                    <li className="nav-item">
-                        <a
-                            href="#contact"
-                            onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }}
-                            className={activeSection === 'contact' ? "nav-links active" : "nav-links"}
-                        >
-                            {t('navContact')}
-                        </a>
-                    </li>
-                    <li className="nav-item">
-                        <button onClick={toggleLanguage} className="lang-toggle-btn">
+                    {sections.map(section => (
+                        <li key={section}>
+                            <a
+                                href={`#${section}`}
+                                onClick={(e) => { e.preventDefault(); scrollToSection(section); }}
+                                className={activeSection === section ? 'nav-link active' : 'nav-link'}
+                                aria-current={activeSection === section ? 'true' : undefined}
+                            >
+                                {t(labels[section])}
+                            </a>
+                        </li>
+                    ))}
+                    <li>
+                        <button onClick={toggleLanguage} className="lang-toggle">
                             {t('toggleLanguage')}
                         </button>
                     </li>
